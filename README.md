@@ -61,6 +61,7 @@ It provides two user roles: Reporter and Assignee. Reporters can create incident
 - Manage incident workflows
 
 ### Incident Status
+
 The application supports three incident statuses:
 
 1. Open
@@ -77,7 +78,38 @@ The application supports three incident statuses:
 - Assignees update incident status.
 - Users can communicate through comments.
 
-## 5. Application Architecture
+## 5. Application Screenshots
+
+The following screenshots show the main application workflows.
+
+### 5.1 Login Page
+
+The login page allows registered users to access the Bug Tracker application.
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/ecca819b-8fa4-4e40-a261-cf309669e091" />
+
+
+### 5.2 Incident Dashboard
+
+The dashboard displays incident statistics, recent incidents, severity, status and assignee information.
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/1d725aa3-5a3d-418e-a69b-0d5ff27fd573" />
+
+### 5.3 Create Incident
+
+The incident creation form allows users to enter an incident title, description, severity and assignee.
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/d1b5d4fd-462e-4c0b-82b2-6a5e406fb786" />
+
+
+### 5.4 Incident Details and Discussion
+
+The incident details page displays the incident description, severity, current status, assignee and discussion comments.
+
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/27d4f87b-c7c1-4235-b206-b03737eda6e8" />
+
+
+## 6. Application Architecture
 
 The application follows a client-server architecture.
 
@@ -104,7 +136,7 @@ Bug Tracker
     └── Comments
 ```
 
-## 6. Project Folder Structure
+## 7. Project Folder Structure
 
 ```text
 bugs/
@@ -130,7 +162,7 @@ bugs/
 └── README.md
 ```
 
-## 7. Installation and Setup
+## 8. Installation and Setup
 
 ### Prerequisites
 
@@ -196,7 +228,7 @@ http://localhost:5173
 
 **Security:** Never upload `.env` files, database credentials, JWT secrets or private invitation codes to GitHub.
 
-## 8. Testing and Debugging
+## 9. Testing and Debugging
 
 The following application workflows were tested:
 
@@ -212,7 +244,7 @@ The following application workflows were tested:
 | Backend health check | Passed |
 | Online frontend connectivity | Passed |
 
-## 9. Deployment
+## 10. Deployment
 
 The application is deployed using cloud hosting services.
 
@@ -225,9 +257,10 @@ The application is deployed using cloud hosting services.
 
 The React frontend communicates with the Express backend through the deployed API.
 
-## 10. AI Development Experience – Code0
+## 11. AI Development Experience – Code0
 
 ### Tool Used
+
 Code0 VS Code Extension integrated with GitHub Copilot CLI.
 
 ### Activity 1: Security and Code Quality Review
@@ -271,7 +304,7 @@ This activity helped me understand:
 
 **Note:** One Code0 development activity has been completed and documented. The assessment requests 3–5 activities; additional activities should only be added after they are genuinely performed.
 
-## 11. Known Limitations
+## 12. Known Limitations
 
 The Code0 review identified potential security and maintainability improvements, including:
 - Authentication rate limiting.
@@ -283,7 +316,7 @@ The Code0 review identified potential security and maintainability improvements,
 
 These recommendations have not yet been implemented or verified as fixed.
 
-## 12. Future Enhancements
+## 13. Future Enhancements
 
 - Add automated unit and integration tests.
 - Improve incident search and filtering.
@@ -292,7 +325,7 @@ These recommendations have not yet been implemented or verified as fixed.
 - Add incident notification functionality.
 - Improve dashboard reporting.
 
-## 13. Conclusion
+## 14. Conclusion
 
 The Bug Tracker project demonstrates the development and deployment of a full-stack MERN application.
 
