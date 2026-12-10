@@ -120,3 +120,4 @@ Include screenshots or notes from your real Code0 sessions before submission.
 
 ## Deployment notes
 Deploy the API to a Node hosting provider and set its environment variables. Deploy the client as a static Vite app and set `VITE_API_URL` to the deployed API URL ending in `/api`. Set `CLIENT_ORIGIN` to the deployed frontend origin. Configure MongoDB Atlas Network Access for the hosting provider according to its current guidance.
+Frontend deployment setup with Vercel
