@@ -1,0 +1,13 @@
+const router = require("express").Router();
+const { protect } = require("../middleware/auth");
+const { list, create, getOne, update, remove } = require("../controllers/incidentController");
+const { listComments, addComment } = require("../controllers/commentController");
+router.use(protect);
+router.get("/", list);
+router.post("/", create);
+router.get("/:id/comments", listComments);
+router.post("/:id/comments", addComment);
+router.get("/:id", getOne);
+router.patch("/:id", update);
+router.delete("/:id", remove);
+module.exports = router;
