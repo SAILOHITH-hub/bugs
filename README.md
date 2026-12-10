@@ -32,7 +32,7 @@ It provides two user roles: Reporter and Assignee. Reporters can create incident
 - Node.js
 - Express.js
 - REST API
-- JWT authentication
+- JWT Authentication
 
 ### Database
 - MongoDB
@@ -86,28 +86,25 @@ The following screenshots show the main application workflows.
 
 The login page allows registered users to access the Bug Tracker application.
 
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/ecca819b-8fa4-4e40-a261-cf309669e091" />
-
+<img width="1920" height="1200" alt="Bug Tracker Login Page" src="https://github.com/user-attachments/assets/ecca819b-8fa4-4e40-a261-cf309669e091" />
 
 ### 5.2 Incident Dashboard
 
 The dashboard displays incident statistics, recent incidents, severity, status and assignee information.
 
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/1d725aa3-5a3d-418e-a69b-0d5ff27fd573" />
+<img width="1920" height="1200" alt="Bug Tracker Incident Dashboard" src="https://github.com/user-attachments/assets/1d725aa3-5a3d-418e-a69b-0d5ff27fd573" />
 
 ### 5.3 Create Incident
 
 The incident creation form allows users to enter an incident title, description, severity and assignee.
 
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/d1b5d4fd-462e-4c0b-82b2-6a5e406fb786" />
-
+<img width="1920" height="1200" alt="Create Incident Form" src="https://github.com/user-attachments/assets/d1b5d4fd-462e-4c0b-82b2-6a5e406fb786" />
 
 ### 5.4 Incident Details and Discussion
 
 The incident details page displays the incident description, severity, current status, assignee and discussion comments.
 
-<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/27d4f87b-c7c1-4235-b206-b03737eda6e8" />
-
+<img width="1920" height="1200" alt="Incident Details and Comments" src="https://github.com/user-attachments/assets/27d4f87b-c7c1-4235-b206-b03737eda6e8" />
 
 ## 6. Application Architecture
 
@@ -143,8 +140,7 @@ bugs/
 │
 ├── client/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
+│   │   ├── App.jsx
 │   │   └── api.js
 │   ├── package.json
 │   └── vite.config.js
@@ -203,7 +199,7 @@ npm run dev
 
 ### Step 3: Install Frontend Dependencies
 
-Open another terminal:
+Open another terminal from the project root:
 
 ```bash
 cd client
@@ -259,103 +255,83 @@ The React frontend communicates with the Express backend through the deployed AP
 
 ## 11. AI Development Experience – Code0
 
-I used the Code0 VS Code extension to understand, review and improve my knowledge of the MERN Bug Tracker project. I used Code0 as a development assistant to analyze the existing code, explain the application architecture and identify possible improvements.
+I used the Code0 VS Code extension as an AI development assistant during the review of my MERN Bug Tracker project. It helped me understand the existing codebase, analyze the application architecture and identify possible improvements.
 
-All three activities below were performed in review-only mode. No application files were intentionally modified during these reviews.
+The following three activities were performed in review-only mode. No application files were intentionally modified during these reviews.
 
-Activity 1: Security and Code Quality Review
+### Activity 1: Security and Code Quality Review
 
-Objective: Review the project for potential security risks and code quality improvements.
+**Objective:** Review the project for potential security risks and code quality improvements.
 
-How Code0 helped:
+**How Code0 Helped:**
+- Reviewed the existing MERN application.
+- Identified 14 potential security and code quality improvement areas.
+- Highlighted concerns involving JWT security, invite-code security, validation, error handling and authorization.
+- Suggested possible improvements without applying code changes.
 
-Reviewed the existing MERN application.
+**Independent Verification:**
+- Used Git commands such as `git status` and `git diff` to check tracked application file changes.
+- Reviewed the Git results to understand whether application code had been modified.
 
-Identified 14 potential security and code quality improvement areas.
+**Outcome:** Improved my understanding of common web application security risks and the importance of reviewing suggested changes before applying them.
 
-Highlighted concerns involving JWT security, invite-code security, validation, error handling and authorization.
+**Changes Made:** No application code changes were applied.
 
-Suggested improvements without requiring immediate code changes.
+### Activity 2: Backend API Understanding
 
-Independent verification: Used Git commands such as git status and git diff to check whether tracked application files had been modified.
+**Objective:** Understand the backend API structure, authentication, routes, controllers and database models.
 
-Outcome: Improved my understanding of common web application security risks and the importance of reviewing code changes before applying them.
+**How Code0 Helped:**
+- Explained authentication routes for registration, login and retrieving the logged-in user.
+- Described user routes for listing assignees.
+- Explained incident routes for creating, viewing, updating and deleting incidents.
+- Described comment routes for listing and adding comments.
+- Explained JWT Bearer authentication and authentication middleware.
+- Explained validation rules, authorization permissions and common API error responses.
+- Described how routes, controllers and MongoDB models work together.
 
-Changes made: No application code changes were applied as part of this review.
+**Independent Verification:** Code0 provided an explanation of the backend implementation. The relevant route, middleware, controller and model files still need to be checked independently against that explanation.
 
-Activity 2: Backend API Understanding
+**Outcome:** Improved my understanding of REST API methods, JWT authentication, role-based permissions, request validation, error handling and MongoDB integration.
 
-Objective: Understand the backend API structure, authentication, routes, controllers and database models.
+**Changes Made:** No application files were modified during this review.
 
-How Code0 helped:
+### Activity 3: React Frontend Component Review
 
-Explained authentication routes for registration, login and retrieving the logged-in user.
+**Objective:** Understand the React frontend architecture and how it communicates with the backend API.
 
-Described user routes for listing assignees.
+**How Code0 Helped:**
+- Explained the login and registration workflows.
+- Described the incident dashboard, filters and incident creation process.
+- Explained incident details, comments and status updates.
+- Described how `App.jsx` manages application state and how `api.js` handles API requests.
+- Explained how the frontend sends JWT authentication tokens to the backend.
+- Identified opportunities for reusable components.
+- Suggested UI improvements, including loading states, error messages, search improvements and component separation.
 
-Explained incident routes for creating, viewing, updating and deleting incidents.
+**Independent Verification:** Code0 provided an explanation of the frontend implementation. The files `client/src/App.jsx` and `client/src/api.js` still need to be checked independently against that explanation.
 
-Described comment routes for listing and adding comments.
+**Outcome:** Improved my understanding of React state management, API integration, authentication flow, frontend-backend communication and component organization.
 
-Explained JWT Bearer authentication and how authentication middleware attaches the logged-in user to requests.
+**Changes Made:** No application files were modified during this review.
 
-Explained validation rules, authorization permissions and common API error responses.
+### Overall Learning from Code0
 
-Described how routes, controllers and MongoDB models work together.
+Through these three activities, I gained experience in:
 
-Independent verification: Review the backend route, middleware, controller and model files and compare their implementation with Code0's explanation.
+- Using an AI development assistant to understand an existing codebase.
+- Reviewing backend APIs and frontend components.
+- Identifying potential security and code quality issues.
+- Understanding JWT authentication and role-based access.
+- Using Git to review and track code changes.
+- Evaluating AI suggestions instead of accepting them without verification.
 
-Outcome: Improved my understanding of REST API methods, JWT authentication, role-based permissions, request validation, error handling and MongoDB integration.
-
-Changes made: No application files were modified during this review.
-
-Activity 3: React Frontend Component Review
-
-Objective: Understand the React frontend architecture and how it communicates with the backend API.
-
-How Code0 helped:
-
-Explained the login and registration workflows.
-
-Described the incident dashboard, filters and incident creation process.
-
-Explained incident details, comments and status updates.
-
-Described how App.jsx manages application state and how api.js handles API requests.
-
-Explained how the frontend sends JWT authentication tokens to the backend.
-
-Identified reusable component opportunities.
-
-Suggested UI improvements, including loading states, error messages, search improvements and component separation.
-
-Independent verification: Review client/src/App.jsx and client/src/api.js and compare their implementation with Code0's explanation.
-
-Outcome: Improved my understanding of React state management, API integration, authentication flow, frontend-backend communication and component organization.
-
-Changes made: No application files were modified during this review.
-
-Overall Learning from Code0
-
-Through these three activities, I learned how to:
-
-Use an AI development assistant to understand an existing codebase.
-
-Review backend APIs and frontend components.
-
-Identify potential security and code quality issues.
-
-Understand JWT authentication and role-based access.
-
-Verify suggested findings against actual project files.
-
-Use Git to review and track code changes.
-
-Evaluate AI suggestions instead of accepting them without verification.
+**Conclusion:** Code0 helped me understand my MERN Bug Tracker project more deeply and identify areas for future improvement. I used it as a supporting development tool while retaining responsibility for understanding and verifying the project.
 
 ## 12. Known Limitations
 
 The Code0 review identified potential security and maintainability improvements, including:
+
 - Authentication rate limiting.
 - Stronger input validation.
 - Improved error handling.
