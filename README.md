@@ -1,123 +1,305 @@
-# Bugs — Incident & Bug Tracker
+# Bug Tracker – Incident Management System
 
-A MERN application for reporting, assigning, tracking, and discussing software incidents.
+**MERN Stack | Software Developer Internship Assessment | Frigga Cloud Labs**
 
-## Features
-- JWT registration and login with hashed passwords.
-- Roles: `reporter` and `assignee`. New accounts default to reporter.
-- Assignee registration requires the `ASSIGNEE_INVITE_CODE` configured by the project owner.
-- Create, view, assign, update, and delete incidents (reporters can delete their own; assignees can manage assigned incidents).
-- Workflow: `open` → `in_progress` → `resolved`.
-- Severity: `low`, `medium`, `high`, `critical`.
-- Search and filter incidents by status and severity.
-- Per-incident comments thread.
-- Responsive React dashboard and incident detail view.
+## 1. Project Overview
 
-## Stack
-React + Vite, Node.js, Express, MongoDB + Mongoose, JWT, bcryptjs.
+Bug Tracker is a full-stack incident management application developed using the MERN stack (MongoDB, Express.js, React.js and Node.js).
 
-## Project structure
+The application helps software teams report, assign, track and resolve software bugs and incidents through a simple workflow.
+
+It provides two user roles: Reporter and Assignee. Reporters can create incidents, while Assignees can manage assigned incidents, update their status and add comments.
+
+## 2. Live Application
+
+| Component | Link |
+|---|---|
+| Frontend | https://bugs-vercel.vercel.app |
+| Backend API | https://bugs-api-3nhy.onrender.com |
+| GitHub Repository | https://github.com/SAILOHITH-hub/bugs |
+| API Health Check | https://bugs-api-3nhy.onrender.com/api/health |
+
+## 3. Technologies Used
+
+### Frontend
+- React.js
+- Vite
+- JavaScript
+- HTML
+- CSS
+
+### Backend
+- Node.js
+- Express.js
+- REST API
+- JWT authentication
+
+### Database
+- MongoDB
+- Mongoose
+
+### Development and Deployment Tools
+- Visual Studio Code
+- Git and GitHub
+- Code0 VS Code Extension
+- GitHub Copilot CLI
+- Render
+- Vercel
+
+## 4. Features and Functionality
+
+### User Authentication
+- User registration
+- User login
+- JWT-based authentication
+- Reporter and Assignee roles
+
+### Incident Management
+- Create new incidents
+- Assign incidents to Assignees
+- View incident details
+- Manage incident workflows
+
+### Incident Status
+The application supports three incident statuses:
+
+1. Open
+2. In Progress
+3. Resolved
+
+### Comments
+- Add comments to incidents.
+- View incident discussions.
+
+### Role-Based Workflow
+- Reporters create incidents.
+- Assignees manage assigned incidents.
+- Assignees update incident status.
+- Users can communicate through comments.
+
+## 5. Application Architecture
+
+The application follows a client-server architecture.
+
+```text
+Bug Tracker
+│
+├── Frontend (React + Vite)
+│   ├── Registration
+│   ├── Login
+│   ├── Dashboard
+│   ├── Incident Management
+│   └── Comments
+│
+├── Backend (Node.js + Express)
+│   ├── Authentication
+│   ├── User Management
+│   ├── Incident APIs
+│   ├── Comment APIs
+│   └── Error Handling
+│
+└── Database (MongoDB)
+    ├── Users
+    ├── Incidents
+    └── Comments
+```
+
+## 6. Project Folder Structure
+
 ```text
 bugs/
-├── client/                 # React frontend
-├── server/                 # Express API
+│
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── api.js
+│   ├── package.json
+│   └── vite.config.js
+│
+├── server/
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── server.js
+│   └── package.json
+│
 ├── .gitignore
 └── README.md
 ```
 
-## Requirements
-- Node.js 20.19+ or 22.12+ recommended (Vite 8 requirement).
-- MongoDB Atlas database or local MongoDB.
-- npm.
+## 7. Installation and Setup
 
-## Setup
+### Prerequisites
 
-### 1. Backend
+- Node.js and npm
+- MongoDB Atlas account or MongoDB instance
+- Git
+- Visual Studio Code
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/SAILOHITH-hub/bugs.git
+cd bugs
+```
+
+### Step 2: Install Backend Dependencies
+
 ```bash
 cd server
 npm install
 ```
-Create `server/.env` from `server/.env.example`:
+
+Create a `.env` file inside the `server` directory.
+
 ```env
 PORT=5000
-MONGO_URI=mongodb+srv://<username>:<password>@<cluster-host>/bugs?retryWrites=true&w=majority
-JWT_SECRET=replace_with_a_long_random_secret
-ASSIGNEE_INVITE_CODE=choose_a_private_invite_code
+MONGO_URI=your_mongodb_connection_string
+JWT_SECRET=your_private_jwt_secret
+ASSIGNEE_INVITE_CODE=your_private_invite_code
 CLIENT_ORIGIN=http://localhost:5173
 ```
-Do not commit `.env`. URL-encode special characters in the MongoDB password.
 
-Start API:
+Start the backend:
+
 ```bash
 npm run dev
 ```
-API health check: http://localhost:5000/api/health
 
-### 2. Frontend
-Open a second terminal:
+### Step 3: Install Frontend Dependencies
+
+Open another terminal:
+
 ```bash
 cd client
 npm install
 ```
-Create `client/.env` from `client/.env.example`:
+
+Create a `.env` file inside the `client` directory.
+
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
-Start frontend:
+
+Start the frontend:
+
 ```bash
 npm run dev
 ```
-Open the URL printed by Vite (usually http://localhost:5173).
 
-## First use
-1. Register a normal account as a reporter.
-2. To create an assignee account, register with the same `ASSIGNEE_INVITE_CODE` value in the “Assignee invite code” field. Keep that code private and do not publish it in the repository.
-3. Log in, create an incident, assign it to an assignee, add comments, and move it through the workflow.
+Open the application:
 
-## API overview
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/health` | Health check |
-| POST | `/api/auth/register` | Register |
-| POST | `/api/auth/login` | Login |
-| GET | `/api/auth/me` | Current user |
-| GET | `/api/users/assignees` | List assignable users |
-| GET | `/api/incidents` | List/filter incidents |
-| POST | `/api/incidents` | Create incident |
-| GET | `/api/incidents/:id` | Incident details |
-| PATCH | `/api/incidents/:id` | Update status/severity/assignee |
-| DELETE | `/api/incidents/:id` | Delete permitted incident |
-| GET | `/api/incidents/:id/comments` | List comments |
-| POST | `/api/incidents/:id/comments` | Add comment |
+http://localhost:5173
 
-Filters: `status`, `severity`, and `search` query parameters.
+**Security:** Never upload `.env` files, database credentials, JWT secrets or private invitation codes to GitHub.
 
-## Testing checklist
-- [ ] Register reporter and sign in.
-- [ ] Register assignee using the invite code.
-- [ ] Create an incident as reporter.
-- [ ] Filter incidents by severity and status.
-- [ ] Assign an incident to an assignee.
-- [ ] Add comments and verify they persist after refresh.
-- [ ] Update status through `open`, `in_progress`, `resolved`.
-- [ ] Verify a user cannot modify incidents they are not permitted to manage.
-- [ ] Try invalid login, missing fields, invalid IDs, and invalid status values.
+## 8. Testing and Debugging
 
-## Known limitations
-- This assessment build uses invite-code-based assignee registration rather than a full admin console.
-- No email notifications, file attachments, audit log, pagination, or password-reset flow.
-- JWT is stored in browser local storage for this demo; production deployments should consider secure, httpOnly cookie sessions and additional security controls.
+The following application workflows were tested:
 
-## Code0 AI development experience
-The assessment requires actual use of the Code0 VS Code extension. Do not claim activities that were not performed. During development, use Code0 and complete this log with truthful details:
-1. **Component development:** Ask Code0 to explain/refactor a UI component. Record the file, suggestion, what you checked, and outcome.
-2. **API development:** Ask Code0 to review an endpoint or validation. Independently test success and error responses.
-3. **Database integration:** Ask Code0 to explain a Mongoose schema or query. Verify stored documents in Atlas.
-4. **Debugging:** Ask Code0 to diagnose a real error. Record the root cause and how you confirmed the fix.
-5. **Testing/refactoring:** Ask Code0 to suggest edge cases or improve readability. Run the tests manually and record results.
+| Test Case | Result |
+|---|---|
+| Reporter registration | Passed |
+| User login | Passed |
+| Incident creation | Passed |
+| Incident assignment | Passed |
+| Assignee login | Passed |
+| Status update | Passed |
+| Incident comments | Passed |
+| Backend health check | Passed |
+| Online frontend connectivity | Passed |
 
-Include screenshots or notes from your real Code0 sessions before submission.
+## 9. Deployment
 
-## Deployment notes
-Deploy the API to a Node hosting provider and set its environment variables. Deploy the client as a static Vite app and set `VITE_API_URL` to the deployed API URL ending in `/api`. Set `CLIENT_ORIGIN` to the deployed frontend origin. Configure MongoDB Atlas Network Access for the hosting provider according to its current guidance.
-Frontend deployment setup with Vercel
+The application is deployed using cloud hosting services.
+
+| Component | Platform |
+|---|---|
+| Frontend | Vercel |
+| Backend | Render |
+| Database | MongoDB Atlas |
+| Source Code | GitHub |
+
+The React frontend communicates with the Express backend through the deployed API.
+
+## 10. AI Development Experience – Code0
+
+### Tool Used
+Code0 VS Code Extension integrated with GitHub Copilot CLI.
+
+### Activity 1: Security and Code Quality Review
+
+**Objective:** Review the MERN application to identify potential security vulnerabilities and code-quality issues.
+
+**How Code0 helped:**
+- Analyzed the project structure.
+- Identified potential authentication and authorization weaknesses.
+- Highlighted missing input validations.
+- Identified possible API error-handling improvements.
+- Suggested improvements for security and maintainability.
+
+**Independent Verification:**
+
+Used Git commands to inspect project changes:
+
+```bash
+git status
+git diff
+git diff main...HEAD --stat
+```
+
+The checks showed no tracked application-file changes. Only the `.code0/` directory appeared as untracked.
+
+**Outcome:**
+
+Code0 identified 14 potential improvement areas. The findings were reviewed and documented. Recommended fixes were not implemented, and the existing deployed application remained unchanged.
+
+### Learning from Code0
+
+This activity helped me understand:
+- Authentication security.
+- Role-based authorization.
+- Input validation.
+- Express error handling.
+- MongoDB query security.
+- Dependency vulnerability management.
+- Git change verification.
+- Independent evaluation of AI recommendations.
+
+**Note:** One Code0 development activity has been completed and documented. The assessment requests 3–5 activities; additional activities should only be added after they are genuinely performed.
+
+## 11. Known Limitations
+
+The Code0 review identified potential security and maintainability improvements, including:
+- Authentication rate limiting.
+- Stronger input validation.
+- Improved error handling.
+- Dependency security updates.
+- Pagination for larger incident lists.
+- Additional automated tests.
+
+These recommendations have not yet been implemented or verified as fixed.
+
+## 12. Future Enhancements
+
+- Add automated unit and integration tests.
+- Improve incident search and filtering.
+- Add pagination.
+- Improve security and validation.
+- Add incident notification functionality.
+- Improve dashboard reporting.
+
+## 13. Conclusion
+
+The Bug Tracker project demonstrates the development and deployment of a full-stack MERN application.
+
+Through this project, I gained practical experience in React frontend development, Express API development, MongoDB integration, authentication, role-based workflows, debugging, GitHub and cloud deployment.
+
+The project also provided experience with AI-assisted code review using Code0.
+
+---
+
+**Developed as part of the Software Developer Intern practical assessment at Frigga Cloud Labs.**
