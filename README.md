@@ -259,50 +259,99 @@ The React frontend communicates with the Express backend through the deployed AP
 
 ## 11. AI Development Experience – Code0
 
-### Tool Used
+I used the Code0 VS Code extension to understand, review and improve my knowledge of the MERN Bug Tracker project. I used Code0 as a development assistant to analyze the existing code, explain the application architecture and identify possible improvements.
 
-Code0 VS Code Extension integrated with GitHub Copilot CLI.
+All three activities below were performed in review-only mode. No application files were intentionally modified during these reviews.
 
-### Activity 1: Security and Code Quality Review
+Activity 1: Security and Code Quality Review
 
-**Objective:** Review the MERN application to identify potential security vulnerabilities and code-quality issues.
+Objective: Review the project for potential security risks and code quality improvements.
 
-**How Code0 helped:**
-- Analyzed the project structure.
-- Identified potential authentication and authorization weaknesses.
-- Highlighted missing input validations.
-- Identified possible API error-handling improvements.
-- Suggested improvements for security and maintainability.
+How Code0 helped:
 
-**Independent Verification:**
+Reviewed the existing MERN application.
 
-Used Git commands to inspect project changes:
+Identified 14 potential security and code quality improvement areas.
 
-```bash
-git status
-git diff
-git diff main...HEAD --stat
-```
+Highlighted concerns involving JWT security, invite-code security, validation, error handling and authorization.
 
-The checks showed no tracked application-file changes. Only the `.code0/` directory appeared as untracked.
+Suggested improvements without requiring immediate code changes.
 
-**Outcome:**
+Independent verification: Used Git commands such as git status and git diff to check whether tracked application files had been modified.
 
-Code0 identified 14 potential improvement areas. The findings were reviewed and documented. Recommended fixes were not implemented, and the existing deployed application remained unchanged.
+Outcome: Improved my understanding of common web application security risks and the importance of reviewing code changes before applying them.
 
-### Learning from Code0
+Changes made: No application code changes were applied as part of this review.
 
-This activity helped me understand:
-- Authentication security.
-- Role-based authorization.
-- Input validation.
-- Express error handling.
-- MongoDB query security.
-- Dependency vulnerability management.
-- Git change verification.
-- Independent evaluation of AI recommendations.
+Activity 2: Backend API Understanding
 
-**Note:** One Code0 development activity has been completed and documented. The assessment requests 3–5 activities; additional activities should only be added after they are genuinely performed.
+Objective: Understand the backend API structure, authentication, routes, controllers and database models.
+
+How Code0 helped:
+
+Explained authentication routes for registration, login and retrieving the logged-in user.
+
+Described user routes for listing assignees.
+
+Explained incident routes for creating, viewing, updating and deleting incidents.
+
+Described comment routes for listing and adding comments.
+
+Explained JWT Bearer authentication and how authentication middleware attaches the logged-in user to requests.
+
+Explained validation rules, authorization permissions and common API error responses.
+
+Described how routes, controllers and MongoDB models work together.
+
+Independent verification: Review the backend route, middleware, controller and model files and compare their implementation with Code0's explanation.
+
+Outcome: Improved my understanding of REST API methods, JWT authentication, role-based permissions, request validation, error handling and MongoDB integration.
+
+Changes made: No application files were modified during this review.
+
+Activity 3: React Frontend Component Review
+
+Objective: Understand the React frontend architecture and how it communicates with the backend API.
+
+How Code0 helped:
+
+Explained the login and registration workflows.
+
+Described the incident dashboard, filters and incident creation process.
+
+Explained incident details, comments and status updates.
+
+Described how App.jsx manages application state and how api.js handles API requests.
+
+Explained how the frontend sends JWT authentication tokens to the backend.
+
+Identified reusable component opportunities.
+
+Suggested UI improvements, including loading states, error messages, search improvements and component separation.
+
+Independent verification: Review client/src/App.jsx and client/src/api.js and compare their implementation with Code0's explanation.
+
+Outcome: Improved my understanding of React state management, API integration, authentication flow, frontend-backend communication and component organization.
+
+Changes made: No application files were modified during this review.
+
+Overall Learning from Code0
+
+Through these three activities, I learned how to:
+
+Use an AI development assistant to understand an existing codebase.
+
+Review backend APIs and frontend components.
+
+Identify potential security and code quality issues.
+
+Understand JWT authentication and role-based access.
+
+Verify suggested findings against actual project files.
+
+Use Git to review and track code changes.
+
+Evaluate AI suggestions instead of accepting them without verification.
 
 ## 12. Known Limitations
 
